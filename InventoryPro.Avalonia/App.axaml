@@ -1,0 +1,13 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="InventoryPro.Avalonia.App"
+             RequestedThemeVariant="Dark">
+
+    <Application.Styles>
+        <!-- Avalonia's built-in Fluent theme — the foundation -->
+        <FluentTheme />
+        <!-- Our custom overrides on top -->
+        <StyleInclude Source="avares://InventoryPro.Avalonia/Assets/Themes.axaml"/>
+    </Application.Styles>
+
+</Application>

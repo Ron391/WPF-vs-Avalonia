@@ -1,0 +1,205 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:InventoryPro.Avalonia.ViewModels"
+        xmlns:shared="clr-namespace:InventoryPro.Shared.Models;assembly=InventoryPro.Shared"
+        x:Class="InventoryPro.Avalonia.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="InventoryPro — Avalonia Edition"
+        Width="1100" Height="720"
+        MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundDeepBrush}">
+
+    <Window.DataContext>
+        <vm:MainViewModel />
+    </Window.DataContext>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         ROOT LAYOUT  — Sidebar + Main content
+         NOTE: Avalonia uses Grid/DockPanel just like WPF, but with
+               some attribute differences (e.g. Spacing instead of
+               StackPanel.Spacing being set on the panel itself).
+    ══════════════════════════════════════════════════════════════ -->
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ── SIDEBAR ────────────────────────────────────────────── -->
+        <Border Grid.Column="0"
+                Background="{StaticResource BackgroundPanelBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,0,1,0">
+            <DockPanel>
+                <!-- Logo -->
+                <Border DockPanel.Dock="Top"
+                        Padding="20,24,20,20"
+                        BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="0,0,0,1">
+                    <StackPanel>
+                        <TextBlock Text="📦 InventoryPro"
+                                   FontSize="18" FontWeight="Bold"
+                                   Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="Avalonia Edition"
+                                   FontSize="13"
+                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                   Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Nav items -->
+                <!-- NOTE: Avalonia uses Classes for styling, WPF uses x:Key styles -->
+                <StackPanel DockPanel.Dock="Top" Margin="12,16,12,0" Spacing="4">
+                    <Border Background="{StaticResource AccentBrush}"
+                            CornerRadius="8" Padding="12,10">
+                        <TextBlock Text="📋  Products" Foreground="White"
+                                   FontWeight="SemiBold" FontSize="13"/>
+                    </Border>
+                    <Border CornerRadius="8" Padding="12,10">
+                        <TextBlock Text="📊  Analytics"
+                                   Foreground="{StaticResource TextSecondaryBrush}" FontSize="13"/>
+                    </Border>
+                    <Border CornerRadius="8" Padding="12,10">
+                        <TextBlock Text="🛒  Orders"
+                                   Foreground="{StaticResource TextSecondaryBrush}" FontSize="13"/>
+                    </Border>
+                    <Border CornerRadius="8" Padding="12,10">
+                        <TextBlock Text="⚙️  Settings"
+                                   Foreground="{StaticResource TextSecondaryBrush}" FontSize="13"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- Stats cards -->
+                <StackPanel DockPanel.Dock="Bottom" Margin="12,0,12,16" Spacing="6">
+                    <Border Background="{StaticResource BackgroundCardBrush}"
+                            CornerRadius="8" Padding="14,12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="Total SKUs"
+                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                       FontSize="13" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding TotalProducts}"
+                                       Foreground="{StaticResource AccentBrush}"
+                                       FontSize="14" FontWeight="SemiBold"/>
+                        </Grid>
+                    </Border>
+                    <Border Background="{StaticResource BackgroundCardBrush}"
+                            CornerRadius="8" Padding="14,12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="Low Stock"
+                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                       FontSize="13" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding LowStockCount}"
+                                       Foreground="{StaticResource WarningBrush}"
+                                       FontSize="14" FontWeight="SemiBold"/>
+                        </Grid>
+                    </Border>
+                    <Border Background="{StaticResource BackgroundCardBrush}"
+                            CornerRadius="8" Padding="14,12">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Inventory Value"
+                                       Foreground="{StaticResource TextSecondaryBrush}" FontSize="13"/>
+                            <!-- NOTE: Avalonia StringFormat uses {}{0:...} syntax in compiled bindings -->
+                            <TextBlock Text="{Binding TotalValue, StringFormat='${0:N0}'}"
+                                       Foreground="{StaticResource SuccessBrush}"
+                                       FontSize="14" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ── MAIN CONTENT ───────────────────────────────────────── -->
+        <DockPanel Grid.Column="1">
+
+            <!-- Toolbar -->
+            <Border DockPanel.Dock="Top"
+                    Background="{StaticResource BackgroundPanelBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="0,0,0,1"
+                    Padding="24,14">
+                <Grid ColumnDefinitions="*,Auto">
+                    <!-- Search — note Classes="dark" wires the Avalonia style selector -->
+                    <TextBox Grid.Column="0"
+                             Classes="dark"
+                             Text="{Binding SearchText}"
+                             Watermark="Search products..."
+                             Width="300"
+                             HorizontalAlignment="Left"/>
+
+                    <!-- Action buttons — Classes replace WPF Style= attribute -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                        <Button Content="+ Add Product"
+                                Classes="accent"
+                                Command="{Binding AddProductCommand}"/>
+                        <Button Content="Delete"
+                                Classes="ghost"
+                                Command="{Binding DeleteProductCommand}"/>
+                        <Button Content="↻ Refresh"
+                                Classes="ghost"
+                                Command="{Binding RefreshCommand}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Status bar -->
+            <Border DockPanel.Dock="Bottom"
+                    Background="{StaticResource BackgroundPanelBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="0,1,0,0"
+                    Padding="24,8">
+                <TextBlock Text="{Binding StatusMessage}"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           FontSize="13"/>
+            </Border>
+
+            <!-- Product list (replaces DataGrid for reliable rendering) -->
+            <Border Margin="24" CornerRadius="10"
+                    Background="{StaticResource BackgroundCardBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1"
+                    ClipToBounds="True">
+                <Grid RowDefinitions="Auto,*">
+                    <!-- Header row -->
+                    <Border Padding="12" Background="Transparent">
+                        <Grid ColumnDefinitions="60,*,130,80,100,110">
+                        <TextBlock Grid.Column="0" Text="ID" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="1" Text="PRODUCT" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="2" Text="CATEGORY" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="3" Text="STOCK" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="4" Text="PRICE" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="5" Text="STATUS" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold"/>
+                        </Grid>
+                    </Border>
+
+                    <ListBox Grid.Row="1" ItemsSource="{Binding FilteredProducts}"
+                             SelectedItem="{Binding SelectedProduct}"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             Padding="8"
+                             Margin="0"
+                             VerticalAlignment="Stretch">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="shared:Product">
+                                <Border Margin="0,4" Padding="10" Background="{StaticResource BackgroundPanelBrush}" CornerRadius="6">
+                                    <Grid ColumnDefinitions="60,*,130,80,100,110">
+                                        <TextBlock Grid.Column="0" Text="{Binding Id}" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Name}" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding Category}" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding Stock}" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                        <TextBlock Grid.Column="4" Text="{Binding Price, StringFormat='${0:N2}'}" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                        <Border Grid.Column="5" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left" Background="#1A2ECC71">
+                                            <TextBlock Text="{Binding Status}" Foreground="{StaticResource SuccessBrush}" FontSize="12" FontWeight="SemiBold"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+        </DockPanel>
+    </Grid>
+</Window>

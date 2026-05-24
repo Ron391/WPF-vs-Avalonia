@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Avalonia targets all platforms — change to net8.0 for Linux/macOS builds -->
+    <TargetFrameworks>net8.0-windows;net8.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AvaloniaVersion>11.1.0</AvaloniaVersion>
+    <RootNamespace>InventoryPro.Avalonia</RootNamespace>
+    <AssemblyName>InventoryPro.Avalonia</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.1.0"/>
+    <PackageReference Include="Avalonia.Desktop" Version="11.1.0"/>
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.1.0"/>
+    <PackageReference Include="Avalonia.ReactiveUI" Version="11.1.0"/>
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.1.0"/>
+    <PackageReference Include="ReactiveUI" Version="20.1.1"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\InventoryPro.Shared\InventoryPro.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Ensure Inter font is embedded as an Avalonia resource -->
+    <AvaloniaResource Include="Assets/Fonts/Inter-Regular.ttf" />
+  </ItemGroup>
+</Project>

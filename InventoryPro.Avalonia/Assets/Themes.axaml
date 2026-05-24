@@ -1,0 +1,105 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ===== COLOR RESOURCES ===== -->
+    <!-- NOTE for video: Avalonia uses <Styles> + <Style Selector="..."> not <ResourceDictionary>
+         Resources can be declared inline inside Styles with x:Key -->
+    <Styles.Resources>
+        <!-- Font family resource: use system fallback when embedded font is not present -->
+        <FontFamily x:Key="InterFont">Segoe UI</FontFamily>
+        <Color x:Key="BackgroundDeepColor">#0A1220</Color>
+        <Color x:Key="BackgroundPanelColor">#0F1923</Color>
+        <Color x:Key="BackgroundCardColor">#162030</Color>
+        <Color x:Key="BorderColor">#1E2D42</Color>
+        <Color x:Key="AccentColor">#4A8EF5</Color>
+        <Color x:Key="AccentHoverColor">#6BA5FF</Color>
+        <Color x:Key="TextPrimaryColor">#F0F4FF</Color>
+        <Color x:Key="TextSecondaryColor">#8A9BB5</Color>
+        <Color x:Key="SuccessColor">#2ECC71</Color>
+        <Color x:Key="WarningColor">#F39C12</Color>
+        <Color x:Key="DangerColor">#E74C3C</Color>
+
+        <SolidColorBrush x:Key="BackgroundDeepBrush"    Color="{StaticResource BackgroundDeepColor}"/>
+        <SolidColorBrush x:Key="BackgroundPanelBrush"   Color="{StaticResource BackgroundPanelColor}"/>
+        <SolidColorBrush x:Key="BackgroundCardBrush"    Color="{StaticResource BackgroundCardColor}"/>
+        <SolidColorBrush x:Key="BorderBrush"            Color="{StaticResource BorderColor}"/>
+        <SolidColorBrush x:Key="AccentBrush"            Color="{StaticResource AccentColor}"/>
+        <SolidColorBrush x:Key="TextPrimaryBrush"       Color="{StaticResource TextPrimaryColor}"/>
+        <SolidColorBrush x:Key="TextSecondaryBrush"     Color="{StaticResource TextSecondaryColor}"/>
+        <SolidColorBrush x:Key="SuccessBrush"           Color="{StaticResource SuccessColor}"/>
+        <SolidColorBrush x:Key="WarningBrush"           Color="{StaticResource WarningColor}"/>
+        <SolidColorBrush x:Key="DangerBrush"            Color="{StaticResource DangerColor}"/>
+    </Styles.Resources>
+
+    <!-- ===== WINDOW / BACKGROUND ===== -->
+    <Style Selector="Window">
+        <Setter Property="Background" Value="{StaticResource BackgroundDeepBrush}"/>
+        <Setter Property="FontFamily" Value="{StaticResource InterFont}"/>
+    </Style>
+
+    <!-- ===== BUTTON — Accent ===== -->
+    <Style Selector="Button.accent">
+        <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="16,8"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="Button.accent:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+        <Setter Property="Opacity" Value="0.85"/>
+    </Style>
+
+    <!-- ===== BUTTON — Ghost ===== -->
+    <Style Selector="Button.ghost">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="16,8"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.ghost:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="#1A4A8EF5"/>
+    </Style>
+
+    <!-- ===== TEXTBOX ===== -->
+    <Style Selector="TextBox.dark">
+        <Setter Property="Background" Value="{StaticResource BackgroundDeepBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="10,6"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="CaretBrush" Value="{StaticResource AccentBrush}"/>
+    </Style>
+    <Style Selector="TextBox.dark:focus">
+        <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+    </Style>
+
+    <!-- DataGrid styles removed to avoid runtime type resolution issues in build environment. -->
+
+    <!-- DataGrid visibility fixes: ensure cells/rows use readable foreground and a sensible row height -->
+    <Style Selector="DataGrid">
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+
+    <Style Selector="DataGridRow">
+        <Setter Property="MinHeight" Value="36"/>
+        <Setter Property="Background" Value="Transparent"/>
+    </Style>
+
+    <Style Selector="DataGridCell">
+        <Setter Property="Padding" Value="8,6"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+
+</Styles>
